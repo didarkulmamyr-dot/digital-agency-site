@@ -3,1741 +3,1330 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b17">
-<meta name="description" content="DIGITAL LAB — стратегический маркетинг, SMM, таргетированная реклама и развитие бизнеса.">
-<title>DIGITAL LAB — Digital Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>DIGITAL LAB — Growth Agency</title>
+<meta name="description" content="Digital агентство полного цикла. SMM, стратегия, реклама, контент и развитие бизнеса.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-/* ===== DIGITAL LAB ANIMATIONS ===== */
 
-/* Появление блоков при прокрутке */
-.reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 1s ease, transform 1s ease;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Световое движение на главном экране */
-.hero {
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 550px;
-    height: 550px;
-    top: -150px;
-    right: -100px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(30, 110, 255, 0.25),
-        transparent 70%
-    );
-    pointer-events: none;
-    animation: blueGlow 7s ease-in-out infinite alternate;
-}
-
-@keyframes blueGlow {
-    from {
-        transform: translate(0, 0) scale(1);
-    }
-    to {
-        transform: translate(-100px, 80px) scale(1.3);
-    }
-}
-
-/* Карточки при наведении */
-.service-card,
-.portfolio-card {
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.service-card:hover,
-.portfolio-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 50px rgba(30, 110, 255, 0.18);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
 <style>
 :root {
-    --bg: #070b17;
-    --surface: #0d1425;
-    --card: #111d34;
-    --blue: #3986ff;
-    --cyan: #63d5ff;
-    --white: #f5f8ff;
-    --muted: #91a0ba;
-    --line: rgba(255,255,255,.1);
+  --bg:#080b14;
+  --panel:#101725;
+  --blue:#397cff;
+  --light:#78aaff;
+  --white:#f5f7fc;
+  --muted:#929eb1;
+  --line:rgba(255,255,255,.10);
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
 body {
-    font-family: 'Manrope', sans-serif;
-    background: var(--bg);
-    color: var(--white);
-    overflow-x: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color:inherit;
+  text-decoration:none;
 }
 
-button, input, textarea, select {
-    font: inherit;
-}
-
-button, a {
-    -webkit-tap-highlight-color: transparent;
+button,input,textarea,select {
+  font:inherit;
 }
 
 .container {
-    width: min(1180px, 88%);
-    margin: auto;
+  width:min(1180px,88%);
+  margin:auto;
 }
 
+.blue {color:var(--blue);}
+
 .gradient {
-    background: linear-gradient(100deg, #559cff, #69e1ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  background:linear-gradient(100deg,#438cff,#9bcaff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
 .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    color: #83b8ff;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 27px;
+  color:#77aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:24px;
 }
 
-.eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: var(--cyan);
+/* NAVIGATION */
+
+header {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:82px;
+  z-index:100;
+  background:rgba(8,11,20,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
 }
 
-.section {
-    padding: 115px 0;
-}
-
-.section-title {
-    font-size: clamp(36px, 5vw, 61px);
-    line-height: 1.12;
-    letter-spacing: -2.8px;
-    font-weight: 800;
-}
-
-.section-description {
-    max-width: 400px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-/* HEADER */
-
-.header {
-    position: fixed;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 82px;
-    display: flex;
-    align-items: center;
-    background: rgba(7,11,23,.84);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--line);
-    transition: .3s;
-}
-
-.header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.navbar {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 1px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.logo span {
-    color: var(--blue);
+.logo span {color:var(--blue);}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
 }
 
-.nav {
-    display: flex;
-    gap: 29px;
+.nav-links a {
+  font-size:11px;
+  color:#b4bfd0;
+  transition:.3s;
 }
 
-.nav a {
-    font-size: 11px;
-    color: #aebbd0;
-    transition: .3s;
+.nav-links a:hover {color:var(--light);}
+
+.nav-btn {
+  padding:13px 19px;
+  border:1px solid var(--blue);
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
 }
 
-.nav a:hover {
-    color: var(--cyan);
+.nav-btn:hover {
+  background:var(--blue);
 }
 
-.header-button {
-    padding: 13px 20px;
-    background: var(--blue);
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    transition: .3s;
-}
-
-.header-button:hover {
-    background: #62a3ff;
-    transform: translateY(-2px);
-}
-
-.menu-button {
-    display: none;
-    border: 0;
-    background: none;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
 }
 
 /* HERO */
 
 .hero {
-    min-height: 850px;
-    padding: 150px 0 55px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 80% 45%, rgba(33,102,255,.19), transparent 42%),
-        linear-gradient(135deg, #080d1b, #0b1429 60%, #080d1b);
+  min-height:850px;
+  padding-top:82px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 40%,rgba(39,105,255,.17),transparent 38%),
+    linear-gradient(120deg,#080b14,#0b1220);
 }
 
 .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(85,150,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85,150,255,.07) 1px, transparent 1px);
-    background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, transparent, black, transparent);
-    pointer-events: none;
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(91,144,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(91,144,255,.07) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(90deg,transparent,black);
 }
 
 .hero-inner {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 30px;
-    position: relative;
-    z-index: 2;
-}
-
-.hero-copy {
-    animation: enterLeft 1s ease both;
-}
-
-.hero-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 15px;
-    border: 1px solid rgba(98,179,255,.2);
-    border-radius: 30px;
-    background: rgba(45,116,220,.08);
-    color: #a9caff;
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 32px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ce4a2;
-    box-shadow: 0 0 12px #4ce4a2;
-    animation: pulse 2s infinite;
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:30px;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 6vw, 79px);
-    line-height: 1.09;
-    letter-spacing: -4px;
-    font-weight: 800;
+  font-size:clamp(48px,6vw,82px);
+  line-height:1.08;
+  letter-spacing:-4px;
+  font-weight:800;
+  animation:slideUp .9s both;
 }
 
 .hero-text {
-    max-width: 500px;
-    margin-top: 29px;
-    color: #a0aec5;
-    font-size: 14px;
-    line-height: 1.9;
+  max-width:480px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin-top:28px;
+  animation:slideUp 1.1s both;
 }
 
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 37px;
+.hero-actions {
+  display:flex;
+  gap:14px;
+  margin-top:35px;
+  flex-wrap:wrap;
+  animation:slideUp 1.3s both;
 }
 
 .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding: 17px 24px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    transition: .3s;
-    cursor: pointer;
+  padding:17px 24px;
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  font-size:11px;
+  font-weight:800;
+  transition:.3s;
+  cursor:pointer;
+  border:0;
 }
 
 .btn-primary {
-    color: white;
-    background: linear-gradient(110deg, #367fff, #2564d9);
-    box-shadow: 0 10px 35px rgba(40,105,255,.23);
-    border: 0;
+  color:white;
+  background:linear-gradient(110deg,#347bff,#225cce);
+  box-shadow:0 10px 35px rgba(43,108,255,.24);
 }
 
 .btn-primary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 40px rgba(40,105,255,.4);
+  transform:translateY(-4px);
+  box-shadow:0 15px 40px rgba(43,108,255,.45);
 }
 
 .btn-secondary {
-    border: 1px solid rgba(255,255,255,.17);
-    color: #d0dcf0;
+  border:1px solid var(--line);
+  color:white;
 }
 
-.btn-secondary:hover {
-    border-color: var(--cyan);
+.btn-secondary:hover {border-color:var(--blue);}
+
+.hero-meta {
+  margin-top:65px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#72839d;
 }
 
-.hero-caption {
-    margin-top: 65px;
-    color: #7285a5;
-    font-size: 9px;
-    letter-spacing: 3px;
+/* HERO ANIMATED OBJECT */
+
+.visual {
+  height:490px;
+  position:relative;
+  display:grid;
+  place-items:center;
 }
 
-/* HERO ANIMATION */
-
-.hero-visual {
-    height: 500px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: enterRight 1.2s ease both;
+.visual-glow {
+  position:absolute;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:#1559d6;
+  filter:blur(100px);
+  opacity:.3;
+  animation:pulse 5s ease-in-out infinite;
 }
 
-.energy {
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    background: rgba(36,109,255,.18);
-    filter: blur(85px);
-    animation: energy 5s ease-in-out infinite alternate;
+.orbit {
+  position:absolute;
+  width:410px;
+  height:410px;
+  border:1px solid rgba(93,157,255,.3);
+  border-radius:50%;
+  animation:spin 28s linear infinite;
 }
 
-.ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(101,177,255,.35);
+.orbit:before {
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#77b4ff;
+  top:45px;
+  left:80px;
+  box-shadow:0 0 25px #77b4ff;
 }
 
-.ring-one {
-    width: 410px;
-    height: 410px;
-    animation: rotate 30s linear infinite;
+.orbit-two {
+  width:315px;
+  height:315px;
+  border-style:dashed;
+  animation:spin 35s linear infinite reverse;
 }
 
-.ring-two {
-    width: 320px;
-    height: 320px;
-    border-style: dashed;
-    border-color: rgba(93,183,255,.55);
-    animation: rotate 22s linear infinite reverse;
+.orbit-three {
+  width:220px;
+  height:220px;
+  border-color:rgba(80,145,255,.55);
 }
 
-.ring-three {
-    width: 225px;
-    height: 225px;
-    box-shadow: 0 0 65px rgba(48,130,255,.25);
-    animation: breathe 4s ease-in-out infinite;
+.core {
+  width:165px;
+  height:165px;
+  position:relative;
+  z-index:2;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 30% 25%,#326ac1,#0a1830 75%);
+  border:1px solid rgba(119,177,255,.5);
+  box-shadow:0 0 90px rgba(45,112,255,.35),inset 0 0 35px rgba(110,170,255,.2);
+  animation:float 5s ease-in-out infinite;
 }
 
-.hero-core {
-    width: 165px;
-    height: 165px;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 25%, #2e67bc, #0a1730 75%);
-    box-shadow: inset 0 0 35px rgba(106,180,255,.3),
-                0 0 80px rgba(46,119,255,.3);
+.core strong {
+  font-size:68px;
+  line-height:1;
 }
 
-.hero-core strong {
-    font-size: 75px;
-    letter-spacing: -7px;
+.core strong span {color:#8dc2ff;}
+
+.core small {
+  font-size:8px;
+  letter-spacing:3px;
+  margin-top:10px;
 }
 
-.hero-core strong span {
-    color: #64d7ff;
+.float-card {
+  position:absolute;
+  z-index:3;
+  padding:15px 20px;
+  background:rgba(16,27,47,.95);
+  border:1px solid rgba(100,159,255,.3);
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  animation:float 5s ease-in-out infinite;
 }
 
-.hero-core small {
-    font-size: 8px;
-    letter-spacing: 4px;
-    color: #c6ddff;
+.float-card small {
+  display:block;
+  color:#8096b8;
+  font-size:8px;
+  letter-spacing:2px;
 }
 
-.orbit-dot {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    background: var(--cyan);
-    border-radius: 50%;
-    box-shadow: 0 0 20px var(--cyan);
+.float-card b {
+  display:block;
+  font-size:12px;
+  margin-top:6px;
 }
 
-.dot-one {
-    top: 54px;
-    right: 85px;
+.float-one {top:65px;right:0;}
+.float-two {bottom:65px;left:0;animation-delay:-2s;}
+
+/* MARQUEE */
+
+.marquee {
+  overflow:hidden;
+  background:#101a2b;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:20px 0;
 }
 
-.dot-two {
-    bottom: 75px;
-    left: 50px;
-    width: 8px;
-    height: 8px;
+.marquee-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 28s linear infinite;
 }
 
-.dot-three {
-    top: 125px;
-    left: 50px;
-    width: 6px;
-    height: 6px;
+.marquee span {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:#a8b8d1;
+  padding:0 35px;
+  white-space:nowrap;
 }
 
-.visual-label {
-    position: absolute;
-    right: 0;
-    bottom: 35px;
-    color: #8aa4ca;
-    font-size: 9px;
-    letter-spacing: 3px;
+.marquee span b {color:var(--blue);}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding:120px 0;
 }
 
-.hero-bottom {
-    position: absolute;
-    bottom: 30px;
-    left: 6%;
-    right: 6%;
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-    color: #7285a5;
-    font-size: 9px;
-    letter-spacing: 2px;
+.section-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:35px;
+  margin-bottom:55px;
+}
+
+.section-heading h2,
+.about h2,
+.process h2,
+.contact h2 {
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.15;
+  letter-spacing:-3px;
+}
+
+.section-description {
+  max-width:360px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
 }
 
 /* SERVICES */
 
-.services {
-    background: #0b1222;
+.services {background:#0c1220;}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
 
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 30px;
-    margin-bottom: 55px;
+.service {
+  min-height:285px;
+  position:relative;
+  overflow:hidden;
+  padding:32px;
+  background:linear-gradient(145deg,#141f32,#0d1625);
+  border:1px solid var(--line);
+  transition:.4s;
 }
 
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.service-card {
-    min-height: 300px;
-    position: relative;
-    padding: 32px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: linear-gradient(145deg, #121f37, #0d172a);
-    transition: .4s;
-}
-
-.service-card::before {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    right: -110px;
-    bottom: -110px;
-    border-radius: 50%;
-    background: var(--blue);
-    opacity: .15;
-    filter: blur(45px);
-    transition: .5s;
-}
-
-.service-card:hover {
-    transform: translateY(-9px);
-    border-color: rgba(75,151,255,.7);
-    box-shadow: 0 20px 50px rgba(0,0,0,.2);
-}
-
-.service-card:hover::before {
-    transform: scale(2);
-}
-
-.service-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.service-icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(82,157,255,.35);
-    color: #72b7ff;
-    font-size: 24px;
-    background: rgba(44,114,225,.1);
+.service:hover {
+  transform:translateY(-9px);
+  border-color:var(--blue);
+  background:linear-gradient(145deg,#172b49,#101c31);
 }
 
 .service-number {
-    color: #788ba9;
-    font-size: 11px;
+  position:absolute;
+  top:27px;
+  right:28px;
+  font-size:11px;
+  color:#758aa9;
 }
 
-.service-card h3 {
-    margin-top: 42px;
-    font-size: 19px;
+.service-icon {
+  font-size:32px;
+  color:#78adff;
+  margin-bottom:38px;
+  display:block;
+  transition:.4s;
 }
 
-.service-card p {
-    margin-top: 13px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.9;
+.service:hover .service-icon {
+  transform:scale(1.2) rotate(8deg);
 }
 
-.service-link {
-    display: inline-block;
-    margin-top: 25px;
-    color: #78b9ff;
-    font-size: 10px;
-    font-weight: 800;
+.service h3 {
+  font-size:18px;
+  margin-bottom:15px;
+}
+
+.service p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.service a {
+  display:inline-block;
+  margin-top:22px;
+  font-size:10px;
+  color:#7eb0ff;
+  font-weight:800;
 }
 
 /* ABOUT */
 
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 90px;
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:90px;
+  align-items:center;
 }
 
 .about-art {
-    min-height: 460px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(circle at 50% 50%, rgba(44,117,255,.3), transparent 50%),
-        linear-gradient(135deg, #102342, #091326);
-    border: 1px solid rgba(83,151,255,.25);
-    overflow: hidden;
+  min-height:470px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(140deg,#11294b,#0b1527);
+  border:1px solid rgba(80,145,255,.25);
+  overflow:hidden;
 }
 
-.about-art::before,
-.about-art::after {
-    content: "";
-    position: absolute;
-    width: 310px;
-    height: 310px;
-    border: 1px solid rgba(110,177,255,.35);
-    border-radius: 50%;
-    animation: rotate 30s linear infinite;
-}
-
-.about-art::after {
-    width: 220px;
-    height: 220px;
-    border-style: dashed;
-    animation-direction: reverse;
+.about-art:before {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  border:1px solid rgba(100,160,255,.5);
+  box-shadow:0 0 0 40px rgba(100,160,255,.04),0 0 0 80px rgba(100,160,255,.03);
+  animation:spin 35s linear infinite;
 }
 
 .about-art-text {
-    position: relative;
-    z-index: 2;
-    font-size: 65px;
-    font-weight: 800;
-    line-height: 1;
-    text-align: center;
-    letter-spacing: -4px;
+  position:relative;
+  z-index:2;
+  font-size:55px;
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-3px;
 }
 
-.about-art-text span {
-    color: #64cfff;
+.about-copy p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin-top:22px;
 }
 
-.about-art-caption {
-    position: absolute;
-    bottom: 25px;
-    left: 25px;
-    color: #a0b7d7;
-    font-size: 9px;
-    letter-spacing: 3px;
+.team {
+  margin-top:32px;
+  border-top:1px solid var(--line);
 }
 
-.about-content > p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
-    margin-top: 23px;
+.team div {
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  font-weight:700;
 }
 
-.team-list {
-    margin-top: 30px;
-    border-top: 1px solid var(--line);
-}
-
-.team-row {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.team-row span {
-    color: var(--cyan);
-    font-size: 10px;
+.team span {
+  color:var(--blue);
+  margin-right:18px;
 }
 
 /* ADVANTAGES */
 
 .advantages {
-    background: linear-gradient(120deg, #0d1830, #0b1120);
+  background:#0d1626;
 }
 
-.advantages-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    margin-top: 55px;
+.adv-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
 }
 
-.advantage {
-    border-top: 1px solid rgba(96,167,255,.5);
-    padding-top: 25px;
-    transition: .3s;
+.adv {
+  border-top:1px solid var(--blue);
+  padding-top:25px;
 }
 
-.advantage:hover {
-    transform: translateY(-6px);
+.adv small {
+  color:var(--blue-light);
+  letter-spacing:2px;
 }
 
-.advantage-number {
-    color: #63b9ff;
-    font-size: 12px;
+.adv h3 {
+  margin:25px 0 15px;
+  font-size:18px;
 }
 
-.advantage h3 {
-    font-size: 19px;
-    margin: 25px 0 14px;
-}
-
-.advantage p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.9;
+.adv p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
 }
 
 /* PORTFOLIO */
 
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
+.work-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
 }
 
-.project {
-    overflow: hidden;
+.work:first-child {grid-column:span 2;}
+
+.work-image {
+  height:310px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:40px;
+  background:linear-gradient(125deg,#173d72,#10213e);
+  transition:.5s;
 }
 
-.project:first-child {
-    grid-column: span 2;
+.work:first-child .work-image {height:390px;}
+
+.work-image:after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:8%;
+  border:1px solid rgba(180,214,255,.4);
+  border-radius:50%;
+  box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.025);
+  transition:.5s;
 }
 
-.project-image {
-    min-height: 330px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    padding: 45px;
-    transition: .5s;
+.work:hover .work-image:after {
+  transform:scale(1.15) rotate(25deg);
 }
 
-.project:first-child .project-image {
-    min-height: 400px;
+.work:nth-child(2) .work-image {
+  background:linear-gradient(125deg,#112441,#244f87);
 }
 
-.project-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent, rgba(0,0,0,.25));
+.work:nth-child(3) .work-image {
+  background:linear-gradient(125deg,#10213b,#183d71);
 }
 
-.project:hover .project-image {
-    transform: scale(1.015);
+.work-tag {
+  position:absolute;
+  top:25px;
+  left:28px;
+  z-index:2;
+  color:#b8d6ff;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-.project-one {
-    background:
-        radial-gradient(circle at 75% 45%, #368bff 0, transparent 33%),
-        linear-gradient(120deg, #102445, #153c75);
+.work-image strong {
+  position:relative;
+  z-index:2;
+  font-size:clamp(35px,5vw,65px);
+  line-height:1;
+  letter-spacing:-3px;
 }
 
-.project-two {
-    background:
-        radial-gradient(circle at 80% 40%, #286cba, transparent 35%),
-        #111e38;
+.work-info {
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
 }
 
-.project-three {
-    background:
-        radial-gradient(circle at 80% 40%, #2364ad, transparent 35%),
-        #101b32;
-}
+.work-info h3 {font-size:14px;}
+.work-info p {font-size:10px;color:var(--muted);margin-top:8px;}
 
-.project-category {
-    position: absolute;
-    z-index: 2;
-    top: 25px;
-    left: 30px;
-    color: #c6e1ff;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
+.work-info span {color:var(--light);}
 
-.project-title {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(37px, 5vw, 65px);
-    line-height: .98;
-    font-weight: 800;
-    letter-spacing: -3px;
-}
-
-.project-title span {
-    color: #78d9ff;
-}
-
-.project-circle {
-    position: absolute;
-    right: 10%;
-    width: 280px;
-    height: 280px;
-    border: 1px solid rgba(177,216,255,.5);
-    border-radius: 50%;
-    box-shadow: 0 0 0 40px rgba(255,255,255,.035),
-                0 0 0 80px rgba(255,255,255,.025);
-}
-
-.project-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 5px;
-    border-bottom: 1px solid var(--line);
-}
-
-.project-info h3 {
-    font-size: 15px;
-}
-
-.project-info p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 7px;
-}
-
-.project-info span {
-    color: var(--cyan);
-    font-size: 12px;
-}
-
-.portfolio-note {
-    margin-top: 22px;
-    font-size: 10px;
-    color: #8494ae;
-    line-height: 1.8;
+.work-note {
+  color:#7e8ea8;
+  font-size:10px;
+  margin-top:25px;
 }
 
 /* PROCESS */
 
-.process {
-    background: #0b1222;
+.process {background:#0c1220;}
+
+.process-list {border-top:1px solid var(--line);}
+
+.process-row {
+  display:grid;
+  grid-template-columns:75px 1fr 35px;
+  align-items:center;
+  gap:20px;
+  padding:30px 10px;
+  border-bottom:1px solid var(--line);
+  transition:.3s;
 }
 
-.process-list {
-    margin-top: 55px;
-    border-top: 1px solid var(--line);
+.process-row:hover {
+  background:rgba(55,125,255,.07);
+  padding-left:25px;
 }
 
-.process-item {
-    display: grid;
-    grid-template-columns: 85px 1fr 30px;
-    align-items: center;
-    gap: 20px;
-    padding: 28px 12px;
-    border-bottom: 1px solid var(--line);
-    transition: .3s;
+.process-row > span:first-child {
+  color:var(--blue-light);
+  font-size:13px;
 }
 
-.process-item:hover {
-    background: rgba(57,134,255,.07);
-    padding-left: 24px;
-}
-
-.process-item > span:first-child {
-    color: var(--cyan);
-    font-size: 13px;
-}
-
-.process-item h3 {
-    font-size: 16px;
-}
-
-.process-item p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 8px;
-    line-height: 1.7;
-}
-
-.process-arrow {
-    color: #75b9ff;
-    font-size: 20px;
-}
+.process-row h3 {font-size:17px;}
+.process-row p {color:var(--muted);font-size:11px;margin-top:8px;}
+.process-row > span:last-child {color:var(--blue-light);}
 
 /* CONTACT */
 
 .contact {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 85% 15%, rgba(40,108,255,.2), transparent 42%),
-        #0c162b;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 85% 30%,rgba(44,109,255,.18),transparent 40%),#101a2c;
 }
 
 .contact-layout {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 75px;
-    align-items: start;
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:80px;
 }
 
-.contact-copy > p {
-    max-width: 400px;
-    margin-top: 25px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.contact-details {
-    margin-top: 40px;
-}
-
-.contact-detail {
-    padding: 17px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.contact-detail small {
-    display: block;
-    color: #8395b1;
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.contact-detail strong {
-    font-size: 14px;
+.contact-copy p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-top:25px;
 }
 
 .contact-form {
-    display: grid;
-    gap: 20px;
-    padding: 35px;
-    background: rgba(14,28,52,.85);
-    border: 1px solid rgba(111,174,255,.2);
-    box-shadow: 0 20px 65px rgba(0,0,0,.2);
+  display:grid;
+  gap:18px;
 }
 
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
 }
 
 .contact-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    color: #d0dced;
-    font-size: 10px;
-    font-weight: 700;
+  display:grid;
+  gap:9px;
+  font-size:11px;
+  color:#cbd7e8;
+  font-weight:700;
 }
 
 .contact-form input,
-.contact-form select,
-.contact-form textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 15px;
-    color: white;
-    background: #091326;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 3px;
-    outline: none;
-    font-size: 12px;
-    transition: .3s;
+.contact-form textarea,
+.contact-form select {
+  width:100%;
+  padding:16px;
+  color:white;
+  background:#0a1220;
+  border:1px solid var(--line);
+  border-radius:2px;
+  outline:none;
+  font-size:12px;
 }
+
+.contact-form select option {background:#101725;}
 
 .contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(57,134,255,.12);
+.contact-form textarea:focus,
+.contact-form select:focus {
+  border-color:var(--blue);
 }
 
-.contact-form select option {
-    background: #101d34;
-}
-
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-    color: #7586a0;
-}
-
-.contact-form textarea {
-    resize: vertical;
-}
-
-.contact-form button {
-    width: 100%;
-}
+.contact-form textarea {resize:vertical;}
 
 .form-hint {
-    color: #8b9bb5;
-    font-size: 10px;
-    line-height: 1.7;
+  color:#8291a8;
+  font-size:10px;
 }
 
 /* FOOTER */
 
-.footer {
-    padding: 40px 0;
-    border-top: 1px solid var(--line);
+footer {
+  padding:45px 0;
+  border-top:1px solid var(--line);
 }
 
 .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
 }
 
-.footer-description {
-    color: var(--muted);
-    font-size: 10px;
+.footer-inner p {
+  color:var(--muted);
+  font-size:11px;
 }
 
 .footer-links {
-    display: flex;
-    gap: 24px;
+  display:flex;
+  gap:22px;
 }
 
 .footer-links a {
-    color: #aab9d0;
-    font-size: 10px;
+  color:#a8b5c8;
+  font-size:11px;
 }
 
-.footer-bottom {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    text-align: center;
-    color: #6f819f;
-    font-size: 9px;
+.copyright {
+  border-top:1px solid var(--line);
+  margin-top:35px;
+  padding-top:20px;
+  text-align:center;
+  color:#71819a;
+  font-size:10px;
 }
-
-/* WHATSAPP */
 
 .whatsapp {
-    position: fixed;
-    z-index: 900;
-    right: 25px;
-    bottom: 25px;
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #218bff;
-    color: white;
-    font-size: 25px;
-    box-shadow: 0 5px 30px rgba(33,139,255,.45);
-    transition: .3s;
+  position:fixed;
+  z-index:90;
+  right:25px;
+  bottom:25px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:#247cff;
+  font-size:25px;
+  box-shadow:0 8px 35px rgba(36,124,255,.4);
+  transition:.3s;
 }
 
-.whatsapp:hover {
-    transform: translateY(-6px) scale(1.05);
-}
+.whatsapp:hover {transform:translateY(-5px) scale(1.05);}
 
 /* REVEAL ANIMATION */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
 }
 
 .reveal.show {
-    opacity: 1;
-    transform: translateY(0);
+  opacity:1;
+  transform:translateY(0);
 }
 
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+@keyframes slideUp {
+  from {opacity:0;transform:translateY(35px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes spin {to {transform:rotate(360deg);}}
+
+@keyframes float {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-15px);}
 }
 
 @keyframes pulse {
-    50% { opacity: .35; box-shadow: 0 0 3px #4ce4a2; }
+  0%,100% {opacity:.2;transform:scale(.9);}
+  50% {opacity:.4;transform:scale(1.15);}
 }
 
-@keyframes breathe {
-    50% { transform: scale(1.08); }
+@keyframes marquee {
+  to {transform:translateX(-50%);}
 }
 
-@keyframes energy {
-    to { transform: scale(1.25); opacity: .7; }
+/* MOBILE */
+
+@media(max-width:900px) {
+  .nav-links {gap:14px;}
+  .nav-links a {font-size:10px;}
+  .hero-inner {grid-template-columns:1fr 1fr;}
+  .visual {transform:scale(.85);}
+  .about-grid {gap:40px;}
+  .section {padding:90px 0;}
 }
 
-@keyframes enterLeft {
-    from { opacity: 0; transform: translateX(-35px); }
-    to { opacity: 1; transform: translateX(0); }
+@media(max-width:700px) {
+  .container {width:88%;}
+  header {height:72px;}
+  .menu-btn {display:block;}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:71px;
+    left:0;
+    width:100%;
+    padding:30px 6%;
+    background:#0c1423;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open {display:flex;}
+  .nav-links a {font-size:14px;}
+  .nav-btn {display:none;}
+
+  .hero {
+    min-height:auto;
+    padding:145px 0 50px;
+  }
+
+  .hero-inner {grid-template-columns:1fr;}
+  .hero h1 {font-size:clamp(43px,11vw,62px);letter-spacing:-2.5px;}
+  .hero-text {font-size:13px;}
+  .hero-meta {margin-top:35px;}
+  .visual {height:390px;transform:scale(.85);margin:-10px -30px;}
+
+  .section {padding:80px 0;}
+  .section-heading {display:block;margin-bottom:38px;}
+  .section-description {margin-top:22px;}
+  .section-heading h2,.about h2,.process h2,.contact h2 {font-size:42px;}
+
+  .service-grid {grid-template-columns:1fr 1fr;gap:12px;}
+  .service {padding:23px 17px;min-height:280px;}
+  .service h3 {font-size:14px;}
+  .service p {font-size:11px;}
+
+  .about-grid {grid-template-columns:1fr;gap:45px;}
+  .about-art {min-height:350px;}
+  .about-art-text {font-size:47px;}
+
+  .adv-grid {grid-template-columns:1fr;gap:30px;}
+  .work-grid {grid-template-columns:1fr;}
+  .work:first-child {grid-column:auto;}
+  .work-image,.work:first-child .work-image {height:260px;}
+  .work-image strong {font-size:42px;}
+
+  .process-row {grid-template-columns:40px 1fr 20px;padding:25px 4px;}
+  .process-row h3 {font-size:14px;}
+
+  .contact-layout {grid-template-columns:1fr;gap:40px;}
+  .form-row {grid-template-columns:1fr;}
+
+  .footer-inner {flex-direction:column;text-align:center;}
+  .footer-links {flex-wrap:wrap;justify-content:center;}
 }
 
-@keyframes enterRight {
-    from { opacity: 0; transform: translateX(35px); }
-    to { opacity: 1; transform: translateX(0); }
+@media(max-width:390px) {
+  .service-grid {grid-template-columns:1fr;}
+  .hero-actions {flex-direction:column;}
+  .hero-actions .btn {justify-content:space-between;}
 }
 
-/* RESPONSIVE */
-
-@media(max-width: 1000px) {
-    .nav { gap: 15px; }
-    .nav a { font-size: 10px; }
-    .hero-inner { grid-template-columns: 1fr 1fr; }
-    .hero-visual { transform: scale(.85); }
-    .about { gap: 45px; }
-    .contact-layout { gap: 35px; }
-}
-
-@media(max-width: 760px) {
-    .container { width: 88%; }
-    .section { padding: 80px 0; }
-
-    .header { height: 72px; }
-    .logo { font-size: 20px; }
-
-    .menu-button { display: block; }
-
-    .header-button { display: none; }
-
-    .nav {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        width: 100%;
-        padding: 25px 6%;
-        flex-direction: column;
-        background: #0b1426;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .nav.open { display: flex; }
-    .nav a { font-size: 13px; }
-
-    .hero {
-        min-height: auto;
-        padding: 125px 0 65px;
-    }
-
-    .hero-inner { grid-template-columns: 1fr; }
-    .hero h1 { font-size: clamp(43px, 10vw, 65px); letter-spacing: -2.5px; }
-    .hero-text { font-size: 13px; }
-    .hero-visual { height: 370px; transform: scale(.8); margin: -5px -35px; }
-    .hero-caption { margin-top: 30px; font-size: 8px; }
-    .hero-bottom { display: none; }
-
-    .section-heading { display: block; }
-    .section-description { margin-top: 22px; }
-
-    .services-grid { grid-template-columns: 1fr 1fr; }
-    .service-card { padding: 22px; min-height: 300px; }
-    .service-card h3 { font-size: 15px; }
-
-    .about { grid-template-columns: 1fr; gap: 45px; }
-    .about-art { min-height: 350px; }
-
-    .advantages-grid { grid-template-columns: 1fr; gap: 30px; }
-
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .project:first-child { grid-column: span 1; }
-    .project-image, .project:first-child .project-image { min-height: 270px; }
-
-    .contact-layout { grid-template-columns: 1fr; gap: 40px; }
-    .contact-form { padding: 23px; }
-
-    .footer-inner { flex-direction: column; text-align: center; }
-    .footer-links { flex-wrap: wrap; justify-content: center; }
-}
-
-@media(max-width: 430px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .service-card { min-height: 260px; }
-    .form-row { grid-template-columns: 1fr; }
-    .hero-buttons { flex-direction: column; }
-    .hero-buttons .btn { width: 100%; }
-    .section-title { letter-spacing: -1.8px; }
-    .process-item { grid-template-columns: 35px 1fr 20px; gap: 10px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container header-inner">
-        <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
 
-        <nav class="nav" id="nav">
-            <a href="#services">Услуги</a>
-            <a href="#about">Агентство</a>
-            <a href="#portfolio">Портфолио</a>
-            <a href="#process">Как работаем</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
+    <nav class="nav-links" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#about">Агентство</a>
+      <a href="#work">Портфолио</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contact">Контакты</a>
+    </nav>
 
-        <a href="#contacts" class="header-button">Обсудить проект ↗</a>
-        <button class="menu-button" id="menuButton" aria-label="Открыть меню">☰</button>
-    </div>
+    <a class="nav-btn" href="#contact">Обсудить проект ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+  </div>
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
-    <div class="hero-grid"></div>
+  <div class="hero-grid"></div>
 
-    <div class="container hero-inner">
-        <div class="hero-copy">
-            <div class="hero-status">
-                <span class="status-dot"></span>
-                DIGITAL MARKETING AGENCY · ALMATY
-            </div>
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow">● DIGITAL MARKETING AGENCY / ALMATY</div>
 
-            <h1>
-                Бизнесу нужен<br>
-                не просто маркетинг.<br>
-                <span class="gradient">Ему нужен рост.</span>
-            </h1>
+      <h1>
+        Мы создаём<br>
+        <span class="gradient">рост бизнеса.</span><br>
+        Не просто рекламу.
+      </h1>
 
-            <p class="hero-text">
-                Создаём маркетинговые стратегии, усиливаем бренды
-                и привлекаем клиентов с помощью современных
-                digital-инструментов.
-            </p>
+      <p class="hero-text">
+        Стратегия, креатив и технологии.
+        Создаём digital-решения, которые помогают брендам
+        становиться заметнее и привлекать клиентов.
+      </p>
 
-            <div class="hero-buttons">
-                <a href="#contacts" class="btn btn-primary">Обсудить проект <span>↗</span></a>
-                <a href="#services" class="btn btn-secondary">Наши услуги <span>↓</span></a>
-            </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Обсудить проект <span>↗</span></a>
+        <a href="#services" class="btn btn-secondary">Наши услуги ↓</a>
+      </div>
 
-            <div class="hero-caption">
-                STRATEGY · CREATIVITY · PERFORMANCE
-            </div>
-        </div>
-
-        <div class="hero-visual">
-            <div class="energy"></div>
-            <div class="ring ring-one"></div>
-            <div class="ring ring-two"></div>
-            <div class="ring ring-three"></div>
-
-            <div class="hero-core">
-                <strong>D<span>.</span></strong>
-                <small>DIGITAL LAB</small>
-            </div>
-
-            <div class="orbit-dot dot-one"></div>
-            <div class="orbit-dot dot-two"></div>
-            <div class="orbit-dot dot-three"></div>
-
-            <div class="visual-label">IDEAS INTO IMPACT</div>
-        </div>
+      <div class="hero-meta">STRATEGY · CREATIVITY · PERFORMANCE</div>
     </div>
 
-    <div class="hero-bottom">
-        <span>МАРКЕТИНГ, КОТОРЫЙ РАБОТАЕТ НА БИЗНЕС</span>
-        <span>SCROLL TO EXPLORE ↓</span>
+    <div class="visual">
+      <div class="visual-glow"></div>
+      <div class="orbit"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+
+      <div class="core">
+        <strong>D<span>.</span></strong>
+        <small>DIGITAL GROWTH</small>
+      </div>
+
+      <div class="float-card float-one">
+        <small>OUR FOCUS</small>
+        <b>Business Growth ↗</b>
+      </div>
+
+      <div class="float-card float-two">
+        <small>OUR APPROACH</small>
+        <b>Smart Marketing ✳</b>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- SERVICES -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>STRATEGY <b>✳</b> SMM <b>✳</b> DIGITAL <b>✳</b> CREATIVE <b>✳</b> MARKETING <b>✳</b> GROWTH <b>✳</b></span>
+    <span>STRATEGY <b>✳</b> SMM <b>✳</b> DIGITAL <b>✳</b> CREATIVE <b>✳</b> MARKETING <b>✳</b> GROWTH <b>✳</b></span>
+  </div>
+</div>
 
 <section class="section services" id="services">
-    <div class="container">
-        <div class="section-heading">
-            <div>
-                <div class="eyebrow">01 / OUR SERVICES</div>
-                <h2 class="section-title">
-                    Всё необходимое<br>
-                    для <span class="gradient">развития.</span>
-                </h2>
-            </div>
-            <p class="section-description">
-                Комплексный маркетинг, в котором стратегия,
-                креатив и реклама работают как единая система.
-            </p>
-        </div>
-
-        <div class="services-grid">
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">◎</div>
-                    <span class="service-number">01 / 06</span>
-                </div>
-                <h3>SMM & Content</h3>
-                <p>Стратегия социальных сетей, создание контента, ведение аккаунтов и развитие бренда.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">↗</div>
-                    <span class="service-number">02 / 06</span>
-                </div>
-                <h3>Target Advertising</h3>
-                <p>Настройка рекламных кампаний, тестирование гипотез и привлечение целевой аудитории.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">⌘</div>
-                    <span class="service-number">03 / 06</span>
-                </div>
-                <h3>Marketing Strategy</h3>
-                <p>Анализ рынка, исследование аудитории, позиционирование и стратегия роста.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">▣</div>
-                    <span class="service-number">04 / 06</span>
-                </div>
-                <h3>Video Production</h3>
-                <p>Видеосъёмка, Reels, рекламные ролики и визуальный контент для брендов.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">✳</div>
-                    <span class="service-number">05 / 06</span>
-                </div>
-                <h3>Digital Branding</h3>
-                <p>Визуальная коммуникация, фирменный стиль и узнаваемость компании.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-            <article class="service-card">
-                <div class="service-top">
-                    <div class="service-icon">⌁</div>
-                    <span class="service-number">06 / 06</span>
-                </div>
-                <h3>Digital Solutions</h3>
-                <p>Сайты, цифровые инструменты и решения для эффективной работы бизнеса.</p>
-                <a href="#contacts" class="service-link">ОБСУДИТЬ УСЛУГУ ↗</a>
-            </article>
-
-        </div>
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">01 / WHAT WE DO</div>
+        <h2>Комплексный<br><span class="gradient">digital-маркетинг.</span></h2>
+      </div>
+      <p class="section-description">
+        Все инструменты продвижения в одной системе.
+        От идеи и стратегии до реализации и аналитики.
+      </p>
     </div>
-</section>
 
-<!-- ABOUT -->
+    <div class="service-grid">
+      <article class="service reveal">
+        <span class="service-number">01</span>
+        <span class="service-icon">◎</span>
+        <h3>SMM & Content</h3>
+        <p>Ведение социальных сетей, контент-стратегия, создание контента и развитие бренда.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-number">02</span>
+        <span class="service-icon">↗</span>
+        <h3>Target Advertising</h3>
+        <p>Настройка таргетированной рекламы и привлечение целевой аудитории.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-number">03</span>
+        <span class="service-icon">⌘</span>
+        <h3>Marketing Strategy</h3>
+        <p>Анализ бизнеса, конкурентов и аудитории. Разработка стратегии продвижения.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-number">04</span>
+        <span class="service-icon">▧</span>
+        <h3>Video Production</h3>
+        <p>Видеосъёмка, монтаж, Reels и рекламные видеоматериалы.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-number">05</span>
+        <span class="service-icon">✳</span>
+        <h3>Branding & Design</h3>
+        <p>Позиционирование, визуальная идентичность и коммуникация бренда.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-number">06</span>
+        <span class="service-icon">⌁</span>
+        <h3>Digital Solutions</h3>
+        <p>Сайты, цифровые инструменты и автоматизация маркетинговых процессов.</p>
+        <a href="#contact">Обсудить услугу ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="about">
-    <div class="container about">
-        <div class="about-art reveal">
-            <div class="about-art-text">
-                THINK<br>
-                <span>BEYOND.</span>
-            </div>
-            <div class="about-art-caption">CREATIVE THINKING / DIGITAL RESULTS</div>
-        </div>
-
-        <div class="about-content reveal">
-            <div class="eyebrow">02 / ABOUT DIGITAL LAB</div>
-            <h2 class="section-title">
-                Мы развиваем<br>
-                бизнес через<br>
-                <span class="gradient">маркетинг.</span>
-            </h2>
-
-            <p>
-                DIGITAL LAB — команда специалистов, объединённых
-                общей целью: создавать эффективные маркетинговые
-                решения для развития компаний.
-            </p>
-
-            <p>
-                Мы соединяем стратегическое мышление, креатив,
-                аналитику и технологии. Не просто выполняем задачи,
-                а ищем возможности для роста бизнеса.
-            </p>
-
-            <div class="team-list">
-                <div class="team-row"><span>01</span> SMM Specialist</div>
-                <div class="team-row"><span>02</span> Videographer</div>
-                <div class="team-row"><span>03</span> Targetologist</div>
-                <div class="team-row"><span>04</span> Strategic Marketer</div>
-            </div>
-        </div>
+  <div class="container about-grid">
+    <div class="about-art reveal">
+      <div class="about-art-text">THINK<br>BEYOND<br><span class="gradient">DIGITAL.</span></div>
     </div>
-</section>
 
-<!-- ADVANTAGES -->
+    <div class="about-copy reveal">
+      <div class="eyebrow">02 / ABOUT AGENCY</div>
+      <h2>Мы объединяем<br><span class="gradient">идеи и результат.</span></h2>
+
+      <p>
+        DIGITAL LAB — digital-агентство, которое помогает компаниям
+        выстраивать системный маркетинг и развивать бизнес.
+      </p>
+
+      <p>
+        Мы объединяем стратегическое мышление, креатив,
+        видеопроизводство и рекламные инструменты.
+        Для каждого проекта подбираем решения под конкретные задачи.
+      </p>
+
+      <div class="team">
+        <div><span>01</span> SMM Specialist</div>
+        <div><span>02</span> Videographer</div>
+        <div><span>03</span> Targetologist</div>
+        <div><span>04</span> Strategic Marketer</div>
+      </div>
+
+      <a href="#contact" class="btn btn-primary">Познакомиться ↗</a>
+    </div>
+  </div>
+</section>
 
 <section class="section advantages">
-    <div class="container">
-        <div class="eyebrow">03 / OUR APPROACH</div>
-        <h2 class="section-title">
-            Не просто красиво.<br>
-            <span class="gradient">Продуманно и эффективно.</span>
-        </h2>
+  <div class="container">
+    <div class="eyebrow reveal">03 / OUR APPROACH</div>
+    <h2 class="reveal">Не хаотичное продвижение.<br><span class="gradient">Системный подход.</span></h2>
 
-        <div class="advantages-grid">
-            <article class="advantage">
-                <span class="advantage-number">01 / STRATEGY</span>
-                <h3>Думаем стратегически</h3>
-                <p>Изучаем бизнес, конкурентов и целевую аудиторию. Каждое решение опирается на цели проекта.</p>
-            </article>
+    <div class="adv-grid" style="margin-top:60px">
+      <div class="adv reveal">
+        <small>01 / STRATEGY</small>
+        <h3>Сначала понимание</h3>
+        <p>Изучаем продукт, аудиторию и рынок. Определяем цели и направление продвижения.</p>
+      </div>
 
-            <article class="advantage">
-                <span class="advantage-number">02 / CREATIVE</span>
-                <h3>Создаём впечатление</h3>
-                <p>Разрабатываем визуальную коммуникацию и контент, которые помогают бренду выделяться.</p>
-            </article>
+      <div class="adv reveal">
+        <small>02 / CREATIVITY</small>
+        <h3>Затем реализация</h3>
+        <p>Создаём визуальную коммуникацию, контент и рекламные решения.</p>
+      </div>
 
-            <article class="advantage">
-                <span class="advantage-number">03 / ANALYTICS</span>
-                <h3>Оцениваем результат</h3>
-                <p>Анализируем показатели, проверяем гипотезы и оптимизируем маркетинговые решения.</p>
-            </article>
-        </div>
+      <div class="adv reveal">
+        <small>03 / ANALYTICS</small>
+        <h3>Постоянное развитие</h3>
+        <p>Изучаем показатели, анализируем результаты и совершенствуем кампании.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- PORTFOLIO -->
-
-<section class="section" id="portfolio">
-    <div class="container">
-        <div class="section-heading">
-            <div>
-                <div class="eyebrow">04 / SELECTED PROJECTS</div>
-                <h2 class="section-title">
-                    Создаём идеи.<br>
-                    <span class="gradient">Реализуем проекты.</span>
-                </h2>
-            </div>
-            <p class="section-description">
-                Здесь представлены визуальные концепции оформления
-                портфолио. Позже добавим реальные проекты и результаты.
-            </p>
-        </div>
-
-        <div class="portfolio-grid">
-
-            <article class="project reveal">
-                <div class="project-image project-one">
-                    <span class="project-category">01 / BRANDING & SMM</span>
-                    <div class="project-title">BUILD<br>YOUR <span>BRAND.</span></div>
-                    <div class="project-circle"></div>
-                </div>
-                <div class="project-info">
-                    <div>
-                        <h3>Brand Development</h3>
-                        <p>Визуальная концепция и развитие бренда</p>
-                    </div>
-                    <span>↗ 01</span>
-                </div>
-            </article>
-
-            <article class="project reveal">
-                <div class="project-image project-two">
-                    <span class="project-category">02 / PERFORMANCE</span>
-                    <div class="project-title">GROW<br><span>FASTER.</span></div>
-                </div>
-                <div class="project-info">
-                    <div>
-                        <h3>Performance Marketing</h3>
-                        <p>Концепция рекламного продвижения</p>
-                    </div>
-                    <span>↗ 02</span>
-                </div>
-            </article>
-
-            <article class="project reveal">
-                <div class="project-image project-three">
-                    <span class="project-category">03 / CREATIVE PRODUCTION</span>
-                    <div class="project-title">CREATE<br><span>IMPACT.</span></div>
-                </div>
-                <div class="project-info">
-                    <div>
-                        <h3>Creative Production</h3>
-                        <p>Концепция видеоконтента</p>
-                    </div>
-                    <span>↗ 03</span>
-                </div>
-            </article>
-
-        </div>
-
-        <p class="portfolio-note">
-            Визуальные демонстрационные концепции, не заявленные
-            как выполненные коммерческие проекты.
-        </p>
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">04 / SELECTED WORK</div>
+        <h2>Идеи становятся<br><span class="gradient">проектами.</span></h2>
+      </div>
+      <p class="section-description">
+        Пространство для наших работ, проектов и реальных результатов клиентов.
+      </p>
     </div>
-</section>
 
-<!-- PROCESS -->
+    <div class="work-grid">
+      <article class="work reveal">
+        <div class="work-image">
+          <span class="work-tag">01 / BRANDING</span>
+          <strong>BUILD<br>YOUR BRAND<span class="blue">.</span></strong>
+        </div>
+        <div class="work-info">
+          <div><h3>Brand Identity</h3><p>Концепция визуальной коммуникации</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-image">
+          <span class="work-tag">02 / PERFORMANCE</span>
+          <strong>GROW<br>FASTER<span class="blue">.</span></strong>
+        </div>
+        <div class="work-info">
+          <div><h3>Performance Marketing</h3><p>Концепция рекламной кампании</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-image">
+          <span class="work-tag">03 / PRODUCTION</span>
+          <strong>CREATE<br>IMPACT<span class="blue">.</span></strong>
+        </div>
+        <div class="work-info">
+          <div><h3>Creative Production</h3><p>Концепция видеоконтента</p></div>
+          <span>↗</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="work-note">Демонстрационные концепции. Реальные клиентские кейсы будут добавлены отдельно.</p>
+  </div>
+</section>
 
 <section class="section process" id="process">
-    <div class="container">
-        <div class="eyebrow">05 / WORK PROCESS</div>
-        <h2 class="section-title">
-            Понятный процесс.<br>
-            <span class="gradient">Системная работа.</span>
-        </h2>
+  <div class="container">
+    <div class="eyebrow reveal">05 / HOW WE WORK</div>
+    <h2 class="reveal">Четыре этапа.<br><span class="gradient">Одна система.</span></h2>
 
-        <div class="process-list">
-            <div class="process-item reveal">
-                <span>01</span>
-                <div>
-                    <h3>Знакомство и анализ</h3>
-                    <p>Изучаем ваш бизнес, цели, аудиторию и текущую ситуацию.</p>
-                </div>
-                <span class="process-arrow">↗</span>
-            </div>
+    <div class="process-list" style="margin-top:55px">
+      <div class="process-row reveal">
+        <span>01</span>
+        <div><h3>Знакомство и брифинг</h3><p>Изучаем ваш бизнес и определяем задачи.</p></div>
+        <span>↗</span>
+      </div>
 
-            <div class="process-item reveal">
-                <span>02</span>
-                <div>
-                    <h3>Разработка стратегии</h3>
-                    <p>Формируем план действий и подбираем инструменты продвижения.</p>
-                </div>
-                <span class="process-arrow">↗</span>
-            </div>
+      <div class="process-row reveal">
+        <span>02</span>
+        <div><h3>Анализ и стратегия</h3><p>Исследуем аудиторию, конкурентов и рынок.</p></div>
+        <span>↗</span>
+      </div>
 
-            <div class="process-item reveal">
-                <span>03</span>
-                <div>
-                    <h3>Запуск и реализация</h3>
-                    <p>Создаём контент, запускаем рекламные кампании и реализуем задачи.</p>
-                </div>
-                <span class="process-arrow">↗</span>
-            </div>
+      <div class="process-row reveal">
+        <span>03</span>
+        <div><h3>Запуск и реализация</h3><p>Создаём контент и запускаем продвижение.</p></div>
+        <span>↗</span>
+      </div>
 
-            <div class="process-item reveal">
-                <span>04</span>
-                <div>
-                    <h3>Аналитика и оптимизация</h3>
-                    <p>Изучаем результаты, готовим рекомендации и развиваем проект.</p>
-                </div>
-                <span class="process-arrow">↗</span>
-            </div>
-        </div>
+      <div class="process-row reveal">
+        <span>04</span>
+        <div><h3>Аналитика и оптимизация</h3><p>Оцениваем результаты и развиваем проект.</p></div>
+        <span>↗</span>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- CONTACTS -->
-
-<section class="section contact" id="contacts">
-    <div class="container contact-layout">
-        <div class="contact-copy">
-            <div class="eyebrow">06 / LET'S WORK TOGETHER</div>
-
-            <h2 class="section-title">
-                Давайте<br>
-                создадим<br>
-                <span class="gradient">что-то большее.</span>
-            </h2>
-
-            <p>
-                Расскажите о вашем бизнесе и задачах.
-                Мы обсудим проект и предложим возможные
-                направления сотрудничества.
-            </p>
-
-            <div class="contact-details">
-                <div class="contact-detail">
-                    <small>AGENCY</small>
-                    <strong>DIGITAL LAB</strong>
-                </div>
-                <div class="contact-detail">
-                    <small>LOCATION</small>
-                    <strong>Almaty, Kazakhstan</strong>
-                </div>
-                <div class="contact-detail">
-                    <small>COMMUNICATION</small>
-                    <strong>WhatsApp</strong>
-                </div>
-            </div>
-        </div>
-
-        <form class="contact-form" id="contactForm">
-            <div class="form-row">
-                <label>
-                    Ваше имя
-                    <input id="clientName" type="text" placeholder="Введите имя" required>
-                </label>
-
-                <label>
-                    Телефон
-                    <input id="clientPhone" type="tel" placeholder="+7 700 000 00 00" required>
-                </label>
-            </div>
-
-            <label>
-                Интересующая услуга
-                <select id="clientService" required>
-                    <option value="">Выберите услугу</option>
-                    <option>SMM и ведение социальных сетей</option>
-                    <option>Таргетированная реклама</option>
-                    <option>Маркетинговая стратегия</option>
-                    <option>Видеопроизводство</option>
-                    <option>Digital Branding</option>
-                    <option>Комплексный маркетинг</option>
-                    <option>Другое</option>
-                </select>
-            </label>
-
-            <label>
-                Расскажите о проекте
-                <textarea id="clientMessage" rows="5" placeholder="Какая задача стоит перед вашим бизнесом?"></textarea>
-            </label>
-
-            <button class="btn btn-primary" type="submit">
-                Отправить заявку в WhatsApp ↗
-            </button>
-
-            <div class="form-hint">
-                WhatsApp откроется с подготовленным сообщением.
-            </div>
-        </form>
+<section class="section contact" id="contact">
+  <div class="container contact-layout">
+    <div class="contact-copy reveal">
+      <div class="eyebrow">06 / START A PROJECT</div>
+      <h2>Давайте создадим<br><span class="gradient">что-то сильное.</span></h2>
+      <p>
+        Расскажите о своём бизнесе и задачах.
+        Мы свяжемся с вами и обсудим возможные решения.
+      </p>
     </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-row">
+        <label>Ваше имя
+          <input id="name" type="text" placeholder="Имя" required>
+        </label>
+        <label>Телефон
+          <input id="phone" type="tel" placeholder="+7 ..." required>
+        </label>
+      </div>
+
+      <label>Интересующая услуга
+        <select id="service" required>
+          <option value="">Выберите услугу</option>
+          <option>SMM и ведение Instagram</option>
+          <option>Таргетированная реклама</option>
+          <option>Маркетинговая стратегия</option>
+          <option>Видеопроизводство</option>
+          <option>Брендинг и дизайн</option>
+          <option>Комплексный маркетинг</option>
+          <option>Другое</option>
+        </select>
+      </label>
+
+      <label>Расскажите о проекте
+        <textarea id="message" rows="4" placeholder="Ваша задача..."></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-primary">Отправить заявку ↗</button>
+      <small class="form-hint">Откроется WhatsApp с подготовленным сообщением.</small>
+    </form>
+  </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer-inner">
-            <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
-
-            <p class="footer-description">Маркетинг. Стратегия. Развитие.</p>
-
-            <div class="footer-links">
-                <a href="#services">Услуги</a>
-                <a href="#about">Агентство</a>
-                <a href="#portfolio">Портфолио</a>
-                <a href="#contacts">Контакты</a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            © 2026 DIGITAL LAB. ALL RIGHTS RESERVED.
-        </div>
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
+      <p>Стратегия. Креатив. Развитие.</p>
+      <div class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#work">Портфолио</a>
+        <a href="#contact">Контакты</a>
+      </div>
     </div>
+    <div class="copyright">© 2026 DIGITAL LAB. ALL RIGHTS RESERVED.</div>
+  </div>
 </footer>
 
-<a class="whatsapp" id="whatsappButton" href="#" aria-label="WhatsApp">↗</a>
+<a href="#contact" class="whatsapp" aria-label="Связаться">↗</a>
 
 <script>
-/* ВАЖНО: сюда вписать реальный номер WhatsApp.
-   Формат: 77001234567, без плюса и пробелов. */
-const WHATSAPP_NUMBER = "77000000000";
+/* Мобильное меню */
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
 
-/* MOBILE MENU */
-const menuButton = document.getElementById("menuButton");
-const nav = document.getElementById("nav");
-
-menuButton.addEventListener("click", () => {
-    nav.classList.toggle("open");
-    menuButton.textContent = nav.classList.contains("open") ? "×" : "☰";
+menuBtn.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  menuBtn.textContent = nav.classList.contains('open') ? '✕' : '☰';
 });
 
-nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuButton.textContent = "☰";
-    });
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.textContent = '☰';
+  });
 });
 
-/* SCROLL ANIMATIONS */
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(
-    ".service-card, .about-art, .about-content, .advantage, .project, .process-item"
-).forEach(element => {
-    element.classList.add("reveal");
-    observer.observe(element);
-});
-
-/* WHATSAPP FORM */
-document.getElementById("contactForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (WHATSAPP_NUMBER === "77000000000") {
-        alert("Сначала необходимо указать реальный номер WhatsApp в коде сайта.");
-        return;
+/* Анимация появления блоков */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
     }
+  });
+}, {threshold:0.12});
 
-    const name = document.getElementById("clientName").value.trim();
-    const phone = document.getElementById("clientPhone").value.trim();
-    const service = document.getElementById("clientService").value;
-    const message = document.getElementById("clientMessage").value.trim();
-
-    const text =
-        "Здравствуйте! Меня зовут " + name +
-        ".\nМой телефон: " + phone +
-        ".\nУслуга: " + service +
-        ".\nО проекте: " + message;
-
-    const url = "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(text);
-
-    window.open(url, "_blank", "noopener,noreferrer");
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
 });
 
-/* FLOATING WHATSAPP */
-document.getElementById("whatsappButton").addEventListener("click", function(event) {
-    event.preventDefault();
+/* Форма WhatsApp */
+const WHATSAPP_NUMBER = '77000000000';
 
-    if (WHATSAPP_NUMBER === "77000000000") {
-        alert("Сначала необходимо указать реальный номер WhatsApp в коде сайта.");
-        return;
-    }
+document.getElementById('contactForm').addEventListener('submit', event => {
+  event.preventDefault();
 
-    window.open(
-        "https://wa.me/" + WHATSAPP_NUMBER,
-        "_blank",
-        "noopener,noreferrer"
-    );
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+  const message = document.getElementById('message').value.trim();
+
+  const text =
+    `Здравствуйте! Меня зовут ${name}.\n` +
+    `Телефон: ${phone}\n` +
+    `Услуга: ${service}\n` +
+    `Задача: ${message}`;
+
+  const url = 'https://wa.me/' + WHATSAPP_NUMBER +
+              '?text=' + encodeURIComponent(text);
+
+  window.open(url, '_blank', 'noopener');
 });
 </script>
 
