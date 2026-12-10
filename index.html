@@ -1,101 +1,414 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Agency | Маркетинг нового поколения</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <meta name="description" content="DIGITAL LAB — digital-маркетинг, SMM, таргетированная реклама, стратегия и развитие бизнеса.">
+    <title>DIGITAL LAB — Digital Marketing Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header class="header">
-    <div class="logo">DIGITAL<span>LAB</span></div>
+    <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
 
-    <nav>
+    <nav class="nav" id="nav">
         <a href="#services">Услуги</a>
-        <a href="#about">О нас</a>
+        <a href="#about">Агентство</a>
+        <a href="#cases">Портфолио</a>
+        <a href="#process">Как работаем</a>
         <a href="#contacts">Контакты</a>
     </nav>
 
-    <a href="#contacts" class="header-button">Обсудить проект ↗</a>
+    <a href="#contacts" class="header-cta">Обсудить проект <span>↗</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <span></span><span></span>
+    </button>
 </header>
 
-<section class="hero">
-    <div class="hero-content">
-        <div class="tag">DIGITAL MARKETING AGENCY</div>
+<main>
 
-        <h1>
-            Растим бизнес<br>
-            через <span>цифровые</span><br>
-            решения.
-        </h1>
+<section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
 
-        <p>
-            Стратегия, маркетинг и технологии,
-            которые превращают внимание в продажи.
-        </p>
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot"></span> DIGITAL MARKETING AGENCY · ALMATY</div>
 
-        <div class="hero-buttons">
-            <a href="#contacts" class="primary-button">Обсудить проект ↗</a>
-            <a href="#services" class="secondary-button">Наши услуги ↓</a>
+            <h1>
+                Создаём рост.<br>
+                Усиливаем <span class="gradient-text">бренды.</span><br>
+                Приводим клиентов.
+            </h1>
+
+            <p class="hero-description">
+                Объединяем маркетинговую стратегию, креатив и технологии,
+                чтобы превращать возможности бизнеса в измеримые результаты.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contacts" class="btn btn-primary">Обсудить проект <span>↗</span></a>
+                <a href="#services" class="btn btn-outline">Изучить услуги <span>↓</span></a>
+            </div>
+
+            <div class="hero-note">
+                <span class="note-line"></span>
+                STRATEGY · CREATIVITY · PERFORMANCE
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="art-core">
+                <div class="core-symbol">D<span>.</span></div>
+                <div class="core-caption">DIGITAL<br>GROWTH</div>
+            </div>
+
+            <div class="floating-card card-top">
+                <span class="card-icon">↗</span>
+                <div><small>OUR FOCUS</small><strong>Business Growth</strong></div>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <span class="card-icon">✳</span>
+                <div><small>OUR APPROACH</small><strong>Smart Marketing</strong></div>
+            </div>
+
+            <div class="art-label">IDEAS INTO IMPACT</div>
         </div>
     </div>
 
-    <div class="hero-visual">
-        <div class="circle circle-one"></div>
-        <div class="circle circle-two"></div>
-        <div class="visual-text">GROW<br>SMARTER.</div>
-        <div class="visual-small">STRATEGY / DIGITAL / GROWTH</div>
+    <div class="hero-bottom">
+        <span>МАРКЕТИНГ, КОТОРЫЙ РАБОТАЕТ НА БИЗНЕС</span>
+        <a href="#services">ЛИСТАЙТЕ ВНИЗ ↓</a>
     </div>
 </section>
 
-<section class="services" id="services">
-    <div class="section-label">WHAT WE DO</div>
-    <h2>Комплексный подход<br>к <span>росту бизнеса.</span></h2>
+<section class="services section" id="services">
+    <div class="section-top">
+        <div>
+            <div class="eyebrow">01 / WHAT WE DO</div>
+            <h2>Инструменты<br>для <span class="gradient-text">вашего роста.</span></h2>
+        </div>
+        <p class="section-intro">
+            Не отдельные услуги, а комплексная система маркетинга,
+            которая работает на цели вашего бизнеса.
+        </p>
+    </div>
 
     <div class="service-grid">
-        <div class="service-card">
-            <span>01</span>
+        <article class="service-card">
+            <div class="service-number">01</div>
+            <div class="service-icon">◎</div>
             <h3>SMM & Content</h3>
-            <p>Социальные сети, контент-стратегия и развитие бренда.</p>
-        </div>
+            <p>Развиваем социальные сети, создаём контент и формируем узнаваемый образ бренда.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
 
-        <div class="service-card">
-            <span>02</span>
+        <article class="service-card">
+            <div class="service-number">02</div>
+            <div class="service-icon">↗</div>
             <h3>Target Advertising</h3>
-            <p>Настройка рекламы и привлечение целевых клиентов.</p>
-        </div>
+            <p>Настраиваем рекламные кампании и помогаем привлекать заинтересованную аудиторию.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
 
-        <div class="service-card">
-            <span>03</span>
+        <article class="service-card">
+            <div class="service-number">03</div>
+            <div class="service-icon">⌘</div>
             <h3>Marketing Strategy</h3>
-            <p>Аналитика, стратегия и системный маркетинг.</p>
+            <p>Анализируем рынок, аудиторию и конкурентов. Разрабатываем стратегию продвижения.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-number">04</div>
+            <div class="service-icon">▧</div>
+            <h3>Video Production</h3>
+            <p>Создаём видеоконтент, который привлекает внимание и помогает рассказывать о бренде.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-number">05</div>
+            <div class="service-icon">⌗</div>
+            <h3>Digital Branding</h3>
+            <p>Работаем над позиционированием, визуальной коммуникацией и восприятием бренда.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-number">06</div>
+            <div class="service-icon">⌁</div>
+            <h3>Digital Solutions</h3>
+            <p>Подбираем цифровые инструменты для коммуникации, автоматизации и развития бизнеса.</p>
+            <a href="#contacts" class="card-link">Обсудить услугу ↗</a>
+        </article>
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <div class="about-visual">
+        <div class="about-frame">
+            <div class="frame-glow"></div>
+            <div class="frame-content">
+                <span>THINK</span>
+                <strong>BEYOND<br>THE DIGITAL.</strong>
+                <span class="frame-bottom">STRATEGY / CREATIVE / RESULTS</span>
+            </div>
+            <div class="frame-corner">D.L / 01</div>
+        </div>
+        <div class="about-stamp">CREATIVE<br>MINDS<br><span>✳</span></div>
+    </div>
+
+    <div class="about-copy">
+        <div class="eyebrow">02 / WHO WE ARE</div>
+        <h2>Маркетинг —<br>это больше,<br>чем <span class="gradient-text">реклама.</span></h2>
+        <p>
+            DIGITAL LAB — команда специалистов, которая смотрит на маркетинг
+            как на инструмент развития бизнеса.
+        </p>
+        <p>
+            Мы соединяем стратегическое мышление, аналитику, креатив
+            и современные digital-инструменты. Изучаем задачи компании
+            и предлагаем решения, исходя из её целей.
+        </p>
+
+        <div class="team-list">
+            <div><span>01</span> SMM Specialist</div>
+            <div><span>02</span> Videographer</div>
+            <div><span>03</span> Targetologist</div>
+            <div><span>04</span> Strategic Marketer</div>
         </div>
 
-        <div class="service-card">
-            <span>04</span>
-            <h3>Digital Solutions</h3>
-            <p>Цифровые инструменты для развития вашего бизнеса.</p>
+        <a href="#contacts" class="text-link">Давайте знакомиться <span>↗</span></a>
+    </div>
+</section>
+
+<section class="approach section">
+    <div class="eyebrow">03 / OUR PHILOSOPHY</div>
+    <h2>Красиво — это хорошо.<br><span class="gradient-text">Эффективно — лучше.</span></h2>
+
+    <div class="approach-grid">
+        <div class="approach-item">
+            <span>01</span>
+            <h3>Сначала стратегия</h3>
+            <p>Понимаем бизнес, прежде чем запускать рекламу и создавать контент.</p>
+        </div>
+        <div class="approach-item">
+            <span>02</span>
+            <h3>Затем креатив</h3>
+            <p>Создаём коммуникацию, которая выделяет бренд и говорит с аудиторией.</p>
+        </div>
+        <div class="approach-item">
+            <span>03</span>
+            <h3>Потом аналитика</h3>
+            <p>Изучаем результаты, проверяем гипотезы и совершенствуем решения.</p>
         </div>
     </div>
 </section>
 
-<section class="about" id="about">
-    <div class="section-label">ABOUT US</div>
-    <h2>Мы не просто делаем рекламу.<br><span>Мы развиваем бизнес.</span></h2>
-    <p>Объединяем стратегию, креатив и аналитику, чтобы создавать решения, которые помогают компаниям расти.</p>
+<section class="cases section" id="cases">
+    <div class="section-top">
+        <div>
+            <div class="eyebrow">04 / SELECTED WORK</div>
+            <h2>Идеи, которые<br>становятся <span class="gradient-text">проектами.</span></h2>
+        </div>
+        <p class="section-intro">
+            Здесь будут реальные проекты агентства, задачи клиентов
+            и результаты нашей работы.
+        </p>
+    </div>
+
+    <div class="case-grid">
+        <article class="case-card case-large">
+            <div class="case-visual case-visual-one">
+                <span class="case-label">SMM / BRANDING</span>
+                <div class="case-art-text">BRAND<br>IDENTITY<span>.</span></div>
+                <div class="case-art-circle"></div>
+            </div>
+            <div class="case-info">
+                <div><h3>Digital Branding</h3><p>Концепция визуальной коммуникации бренда</p></div>
+                <span>01 ↗</span>
+            </div>
+        </article>
+
+        <article class="case-card">
+            <div class="case-visual case-visual-two">
+                <span class="case-label">PERFORMANCE</span>
+                <div class="case-art-text">GROW<br>YOUR<br>BUSINESS<span>.</span></div>
+                <div class="case-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="case-info">
+                <div><h3>Performance Marketing</h3><p>Концепция рекламной кампании</p></div>
+                <span>02 ↗</span>
+            </div>
+        </article>
+
+        <article class="case-card">
+            <div class="case-visual case-visual-three">
+                <span class="case-label">CONTENT / VIDEO</span>
+                <div class="case-art-text">CREATE<br>IMPACT<span>.</span></div>
+                <div class="case-play">▶</div>
+            </div>
+            <div class="case-info">
+                <div><h3>Creative Production</h3><p>Концепция видеоконтента</p></div>
+                <span>03 ↗</span>
+            </div>
+        </article>
+    </div>
+    <p class="cases-note">Демонстрационные концепции дизайна. Реальные кейсы будут добавлены после согласования с клиентами.</p>
 </section>
 
-<section class="contacts" id="contacts">
-    <div class="section-label">LET'S TALK</div>
-    <h2>Готовы вывести бизнес<br>на <span>новый уровень?</span></h2>
-    <a href="https://wa.me/" class="primary-button">Связаться с нами ↗</a>
+<section class="process section" id="process">
+    <div class="eyebrow">05 / HOW WE WORK</div>
+    <h2>От идеи<br>до <span class="gradient-text">результата.</span></h2>
+
+    <div class="process-list">
+        <div class="process-step">
+            <span class="process-num">01</span>
+            <div><h3>Знакомство и брифинг</h3><p>Изучаем ваш бизнес, задачи и ожидания.</p></div>
+            <span class="process-arrow">↗</span>
+        </div>
+        <div class="process-step">
+            <span class="process-num">02</span>
+            <div><h3>Анализ и стратегия</h3><p>Исследуем аудиторию, рынок и определяем направление работы.</p></div>
+            <span class="process-arrow">↗</span>
+        </div>
+        <div class="process-step">
+            <span class="process-num">03</span>
+            <div><h3>Реализация</h3><p>Запускаем продвижение, создаём контент и рекламные кампании.</p></div>
+            <span class="process-arrow">↗</span>
+        </div>
+        <div class="process-step">
+            <span class="process-num">04</span>
+            <div><h3>Аналитика и развитие</h3><p>Оцениваем показатели и улучшаем маркетинговые решения.</p></div>
+            <span class="process-arrow">↗</span>
+        </div>
+    </div>
 </section>
 
-<footer>
-    <div class="logo">DIGITAL<span>LAB</span></div>
-    <p>© 2026 Digital Agency. Все права защищены.</p>
+<section class="contact-section section" id="contacts">
+    <div class="contact-glow"></div>
+    <div class="eyebrow">06 / START A PROJECT</div>
+    <h2>Ваш следующий<br>шаг к <span class="gradient-text">росту.</span></h2>
+    <p>Расскажите о своей задаче. Мы обсудим ваш проект и предложим направление работы.</p>
+
+    <form id="contactForm" class="contact-form">
+        <div class="form-row">
+            <label>
+                Ваше имя
+                <input type="text" id="clientName" placeholder="Как к вам обращаться?" required>
+            </label>
+            <label>
+                Телефон
+                <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" required>
+            </label>
+        </div>
+
+        <label>
+            Какая услуга вас интересует?
+            <select id="clientService" required>
+                <option value="">Выберите услугу</option>
+                <option>SMM и ведение социальных сетей</option>
+                <option>Таргетированная реклама</option>
+                <option>Маркетинговая стратегия</option>
+                <option>Видеопроизводство</option>
+                <option>Брендинг</option>
+                <option>Комплексный маркетинг</option>
+                <option>Другое</option>
+            </select>
+        </label>
+
+        <label>
+            Расскажите о проекте
+            <textarea id="clientMessage" rows="4" placeholder="Какие задачи хотите решить?"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary form-submit">Отправить заявку в WhatsApp ↗</button>
+        <small class="form-hint">После отправки откроется WhatsApp с подготовленным сообщением.</small>
+    </form>
+</section>
+
+</main>
+
+<footer class="footer">
+    <a href="#home" class="logo">DIGITAL<span>LAB.</span></a>
+    <p>Маркетинг. Стратегия. Развитие.</p>
+    <div class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#cases">Портфолио</a>
+        <a href="#contacts">Контакты</a>
+    </div>
+    <small>© 2026 DIGITAL LAB. Все права защищены.</small>
 </footer>
+
+<a class="floating-contact" id="whatsappLink" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">✆</a>
+
+<script>
+    // ЗАМЕНИТЕ номер ниже на свой WhatsApp в международном формате.
+    // Например: 77001234567. Без плюса, пробелов и скобок.
+    const WHATSAPP_NUMBER = "77000000000";
+
+    const menuToggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("nav");
+
+    menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("nav-open");
+        menuToggle.classList.toggle("active");
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            nav.classList.remove("nav-open");
+            menuToggle.classList.remove("active");
+        });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const service = document.getElementById("clientService").value;
+        const message = document.getElementById("clientMessage").value.trim();
+
+        const text = `Здравствуйте! Меня зовут ${name}.\nТелефон: ${phone}\nИнтересующая услуга: ${service}\nЗадача: ${message}`;
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("whatsappLink").addEventListener("click", function(event) {
+        event.preventDefault();
+        const url = `https://wa.me/${WHATSAPP_NUMBER}`;
+        window.open(url, "_blank", "noopener");
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".service-card, .approach-item, .case-card, .process-step").forEach(item => {
+        item.classList.add("reveal");
+        observer.observe(item);
+    });
+</script>
 
 </body>
 </html>
